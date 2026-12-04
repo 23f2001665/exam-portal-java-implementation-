@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Examination reminder</title>
+</head>
+<body>
+    <h2>Hello <span th:text="${studentName}">Student</span>,</h2>
+
+    <p>You have the following examination(s) scheduled for tomorrow.</p>
+
+    <table border="1" cellpadding="6" cellspacing="0" th:each="exam : ${examinations}" style="margin-bottom: 16px">
+        <tr>
+            <th align="left">Examination</th>
+            <td th:text="${exam.examinationName}">Examination</td>
+        </tr>
+        <tr>
+            <th align="left">Course</th>
+            <td th:text="${exam.courseName}">Course</td>
+        </tr>
+        <tr>
+            <th align="left">Date</th>
+            <td th:text="${#temporals.format(exam.date, 'dd MMM yyyy')}">01 Jan 2026</td>
+        </tr>
+        <tr>
+            <th align="left">Time</th>
+            <td th:text="${#temporals.format(exam.startTime, 'HH:mm')} + ' - ' + ${#temporals.format(exam.endTime, 'HH:mm')}">09:00 - 10:00</td>
+        </tr>
+        <tr>
+            <th align="left">Examiner</th>
+            <td th:text="${exam.examinerName}">Examiner</td>
+        </tr>
+        <tr th:if="${exam.meetingLink != null}">
+            <th align="left">Meeting link</th>
+            <td th:text="${exam.meetingLink}">https://example.com</td>
+        </tr>
+        <tr th:if="${exam.instructions != null}">
+            <th align="left">Instructions</th>
+            <td style="white-space: pre-line" th:text="${exam.instructions}">Bring your lab record.</td>
+        </tr>
+    </table>
+
+    <h3>General instructions</h3>
+    <ul>
+        <li>Be ready at least 15 minutes before your slot starts.</li>
+        <li>Keep a valid ID proof with you.</li>
+        <li>Follow all instructions given by the examiner.</li>
+    </ul>
+
+    <p>
+        Regards,<br>
+        Examination Management Team
+    </p>
+</body>
+</html>

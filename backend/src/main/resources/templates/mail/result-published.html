@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Results published</title>
+</head>
+<body>
+    <h2>Hello <span th:text="${result.studentName}">Student</span>,</h2>
+
+    <p>The results of <strong th:text="${result.examinationName}">Examination</strong> have been published.</p>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th align="left">Marks obtained</th>
+            <td th:text="${result.totalMarks} + ' out of ' + ${result.maxMarks}">0 out of 0</td>
+        </tr>
+        <tr th:if="${result.remarks != null}">
+            <th align="left">Examiner's remarks</th>
+            <td th:text="${result.remarks}">Remarks</td>
+        </tr>
+    </table>
+
+    <p>Log in to the portal to see the full breakdown and download your scorecard.</p>
+
+    <p>
+        Regards,<br>
+        Examination Management Team
+    </p>
+</body>
+</html>

@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: exam-portal
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/exam_portal}
+    username: ${DB_USERNAME:exam}
+    password: ${DB_PASSWORD:exam}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cache:
+    type: redis
+  session:
+    redis:
+      namespace: exam:session
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  threads:
+    virtual:
+      enabled: true
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: exam_session
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    mail:
+      enabled: false
+
+app:
+  timezone: ${APP_TIMEZONE:Asia/Kolkata}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  admin:
+    email: ${ADMIN_EMAIL:admin@exam.local}
+    password: ${ADMIN_PASSWORD:Admin@123}
+    first-name: ${ADMIN_FIRST_NAME:System}
+    last-name: ${ADMIN_LAST_NAME:Admin}
+  mail:
+    from: ${MAIL_FROM:no-reply@exam.local}
+  cache:
+    # Entries are also evicted on every write; the expiry bounds how long a missed eviction can last.
+    time-to-live: 5m
+    # Seat counts change with every booking, so slot lists expire sooner.
+    slots-time-to-live: 1m
+  export:
+    retention: 10m
+  jobs:
+    # Spring cron: second minute hour day-of-month month day-of-week, in app.timezone.
+    daily-reminder-cron: ${DAILY_REMINDER_CRON:0 0 8 * * *}
+    monthly-report-cron: ${MONTHLY_REPORT_CRON:0 0 6 1 * *}

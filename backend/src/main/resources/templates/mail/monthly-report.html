@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly examination report</title>
+</head>
+<body>
+    <h2>Monthly examination report</h2>
+
+    <p>This is the examination activity summary for <strong th:text="${month}">January 2026</strong>.</p>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th align="left">Examinations conducted</th>
+            <td th:text="${report.examinationsConducted}">0</td>
+        </tr>
+        <tr>
+            <th align="left">Students evaluated</th>
+            <td th:text="${report.studentsEvaluated}">0</td>
+        </tr>
+        <tr>
+            <th align="left">Completed bookings</th>
+            <td th:text="${report.completedBookings}">0</td>
+        </tr>
+        <tr>
+            <th align="left">Pending evaluations</th>
+            <td th:text="${report.pendingEvaluations}">0</td>
+        </tr>
+    </table>
+
+    <h3>Most active examiners</h3>
+
+    <table border="1" cellpadding="6" cellspacing="0" th:if="${not #lists.isEmpty(report.activeExaminers)}">
+        <tr>
+            <th>Rank</th>
+            <th>Examiner</th>
+            <th>Email</th>
+            <th>Evaluations submitted</th>
+        </tr>
+        <tr th:each="examiner, row : ${report.activeExaminers}">
+            <td th:text="${row.count}">1</td>
+            <td th:text="${examiner.name}">Name</td>
+            <td th:text="${examiner.email}">email</td>
+            <td th:text="${examiner.evaluations}">0</td>
+        </tr>
+    </table>
+    <p th:if="${#lists.isEmpty(report.activeExaminers)}">No evaluations were submitted this month.</p>
+
+    <p>
+        This report was generated automatically.<br>
+        Examination Management System
+    </p>
+</body>
+</html>
